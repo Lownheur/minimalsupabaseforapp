@@ -1,0 +1,46 @@
+<!-- Top bar: back + settings -->
+<app-row justify="space-between" align="center" [style.padding]="'var(--ds-space-4) var(--ds-space-8)'">
+  <app-button variant="cancel" size="sm" (click)="goBack()">← {{ t().backHome }}</app-button>
+  <app-row gap="4" align="center">
+    <app-language-selector />
+    <app-theme-toggle />
+  </app-row>
+</app-row>
+
+<!-- Centered register form -->
+<app-stack justify="center" align="center" [style.flex]="'1'">
+  <app-stack [style.width]="'100%'" [style.max-width]="'420px'" [style.padding]="'0 var(--ds-space-4)'">
+    <app-card variant="gradient-border">
+      <app-stack gap="6">
+        <app-stack gap="2" align="center">
+          <app-heading level="2" variant="card">{{ t().title }}</app-heading>
+          <app-text variant="secondary" size="sm">{{ t().subtitle }}</app-text>
+        </app-stack>
+
+        <app-stack gap="4">
+          <app-input [label]="t().emailLabel" [placeholder]="t().emailPlaceholder" [(value)]="email" />
+          <app-input [label]="t().passwordLabel" [placeholder]="t().passwordPlaceholder" type="password"
+            [(value)]="password" />
+
+          @if (errorMessage()) {
+          <app-text variant="error" size="sm">{{ errorMessage() }}</app-text>
+          }
+          @if (successMessage()) {
+          <app-text variant="primary" size="sm" [style.color]="'var(--ds-accent)'">{{ successMessage() }}</app-text>
+          }
+        </app-stack>
+
+        <app-stack gap="4">
+          <app-button variant="action" [loading]="loading()" (click)="register()">
+            {{ t().submit }}
+          </app-button>
+
+          <app-row justify="center" gap="2" align="center">
+            <app-text variant="secondary" size="sm">{{ t().hasAccountLabel }}</app-text>
+            <app-button variant="outline" size="sm" (click)="goToLogin()">{{ t().hasAccountAction }}</app-button>
+          </app-row>
+        </app-stack>
+      </app-stack>
+    </app-card>
+  </app-stack>
+</app-stack>

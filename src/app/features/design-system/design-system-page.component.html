@@ -1,0 +1,111 @@
+<app-container>
+  <app-header>
+    <app-row justify="space-between" align="center">
+      <app-stack gap="1">
+        <app-heading level="1" variant="brand">{{ t().header.title }}</app-heading>
+        <app-text variant="secondary" size="base">{{ t().header.subtitle }}</app-text>
+      </app-stack>
+      <app-row gap="4" align="center">
+        <app-language-selector />
+        <app-theme-toggle />
+      </app-row>
+    </app-row>
+  </app-header>
+
+  <app-stack gap="12">
+    <!-- Typography Section -->
+    <app-stack gap="6">
+      <app-heading level="2" variant="section">{{ t().typography.sectionTitle }}</app-heading>
+      <app-card>
+        <app-row gap="12" [wrap]="true">
+          <app-stack gap="4">
+            <app-text variant="secondary" size="sm">{{ t().typography.labelHeadings }}</app-text>
+            <app-heading level="1" variant="brand">{{ t().typography.headings.brand }}</app-heading>
+            <app-heading level="2" variant="section">{{ t().typography.headings.section }}</app-heading>
+            <app-heading level="3" variant="card">{{ t().typography.headings.card }}</app-heading>
+            <app-heading level="4" variant="base">{{ t().typography.headings.base }}</app-heading>
+          </app-stack>
+          
+          <app-stack gap="4">
+            <app-text variant="secondary" size="sm">{{ t().typography.labelTexts }}</app-text>
+            <app-text variant="primary" size="lg">{{ t().typography.texts.primaryLarge }}</app-text>
+            <app-text variant="primary" size="base">{{ t().typography.texts.primaryBase }}</app-text>
+            <app-text variant="secondary" size="base">{{ t().typography.texts.secondaryBase }}</app-text>
+            <app-text variant="secondary" size="sm">{{ t().typography.texts.secondarySmall }}</app-text>
+            <app-text variant="error" size="sm">{{ t().typography.texts.error }}</app-text>
+          </app-stack>
+        </app-row>
+      </app-card>
+    </app-stack>
+
+    <!-- Cards Section -->
+    <app-stack gap="5">
+      <app-heading level="2" variant="section">{{ t().cards.sectionTitle }}</app-heading>
+      <app-grid gap="6" columns="repeat(auto-fit, minmax(350px, 1fr))">
+        
+        <app-card variant="default">
+          <app-stack gap="3">
+            <app-heading level="3" variant="card">{{ t().cards.classic.title }}</app-heading>
+            <app-text variant="secondary" size="sm">{{ t().cards.classic.description }}</app-text>
+            <app-row>
+              <app-button variant="outline" size="sm">{{ t().cards.classic.action }}</app-button>
+            </app-row>
+          </app-stack>
+        </app-card>
+
+        <app-card variant="gradient-border">
+          <app-stack gap="3">
+            <app-heading level="3" variant="card">{{ t().cards.premium.title }}</app-heading>
+            <app-text variant="secondary" size="sm">{{ t().cards.premium.description }}</app-text>
+            <app-row>
+              <app-button variant="accept" size="sm">{{ t().cards.premium.action }}</app-button>
+            </app-row>
+          </app-stack>
+        </app-card>
+
+      </app-grid>
+    </app-stack>
+
+    <!-- Buttons Section -->
+    <app-stack gap="5">
+      <app-heading level="2" variant="section">{{ t().buttons.sectionTitle }}</app-heading>
+      
+      <app-card>
+        <app-stack gap="6">
+          <app-row gap="4" [wrap]="true" align="center">
+            <app-button variant="action">{{ t().buttons.variants.action }}</app-button>
+            <app-button variant="accept">{{ t().buttons.variants.accept }}</app-button>
+            <app-button variant="refuse">{{ t().buttons.variants.refuse }}</app-button>
+            <app-button variant="cancel">{{ t().buttons.variants.cancel }}</app-button>
+            <app-button variant="outline">{{ t().buttons.variants.outline }}</app-button>
+          </app-row>
+          
+          <app-row gap="4" [wrap]="true" align="center">
+            <app-button variant="action" size="sm">{{ t().buttons.sizes.sm }}</app-button>
+            <app-button variant="action" size="md">{{ t().buttons.sizes.md }}</app-button>
+            <app-button variant="action" size="lg">{{ t().buttons.sizes.lg }}</app-button>
+          </app-row>
+
+          <app-row gap="4" [wrap]="true" align="center">
+            <app-button variant="action" [disabled]="true">{{ t().buttons.states.disabled }}</app-button>
+            <app-button variant="action" [loading]="true">{{ t().buttons.states.loading }}</app-button>
+          </app-row>
+        </app-stack>
+      </app-card>
+    </app-stack>
+
+    <!-- Inputs Section -->
+    <app-stack gap="5">
+      <app-heading level="2" variant="section">{{ t().inputs.sectionTitle }}</app-heading>
+      <app-card>
+        <app-grid gap="6" columns="repeat(auto-fit, minmax(280px, 1fr))">
+          <app-input [label]="t().inputs.fullName.label" [placeholder]="t().inputs.fullName.placeholder" />
+          <app-input [label]="t().inputs.search.label" [placeholder]="t().inputs.search.placeholder" [icon]="true" />
+          <app-input [label]="t().inputs.email.label" [placeholder]="t().inputs.email.placeholder" [error]="true" [errorMessage]="t().inputs.email.errorMsg" />
+          <app-input [label]="t().inputs.identifiant.label" [placeholder]="t().inputs.identifiant.placeholder" [disabled]="true" />
+        </app-grid>
+      </app-card>
+    </app-stack>
+
+  </app-stack>
+</app-container>

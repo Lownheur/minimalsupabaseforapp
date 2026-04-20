@@ -1,0 +1,19 @@
+<app-header>
+  <app-row justify="space-between" align="center">
+    <app-heading level="1" variant="brand">AcmeApp</app-heading>
+    <app-row gap="4" align="center">
+      <app-language-selector />
+      <app-theme-toggle />
+    </app-row>
+  </app-row>
+</app-header>
+
+<app-stack gap="6" justify="center" align="center" [style.flex]="'1'" [style.padding]="'var(--ds-space-8)'">
+  <app-heading level="1" variant="brand">{{ t().hero.title }}</app-heading>
+  <app-text variant="secondary" size="lg">{{ t().hero.subtitle }}</app-text>
+  
+  <app-row gap="4" [style.margin-top]="'var(--ds-space-4)'">
+    <app-button variant="action" size="lg" (click)="goToLogin()">{{ t().hero.loginAction }}</app-button>
+    <app-button variant="outline" size="lg" (click)="goToRegister()">{{ t().hero.registerAction }}</app-button>
+  </app-row>
+</app-stack>

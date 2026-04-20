@@ -1,0 +1,49 @@
+/* 
+  ============================================================
+  ATOME: MAPPING GLOBAL (HTML/BODY/SCROLLBAR)
+  Ici on ne fait que brancher les Tokens aux balises standards.
+  Aucune valeur en dur.
+  ============================================================ 
+*/
+
+html {
+  font-family: var(--ds-font-sans);
+  background-color: var(--ds-bg-app);
+  color: var(--ds-text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ds-bg-app);
+  color: var(--ds-text-primary);
+  line-height: var(--ds-leading-normal);
+  font-size: var(--ds-text-base);
+  transition:
+    background-color var(--ds-transition-base),
+    color var(--ds-transition-base);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ds-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ds-scrollbar-thumb);
+  border-radius: var(--ds-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-scrollbar-thumb-hover);
+}
+
+/* Selection */
+::selection {
+  background: var(--ds-accent-muted);
+  color: var(--ds-text-primary);
+}
