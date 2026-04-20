@@ -1,26 +1,35 @@
-<app-header>
-  <app-row justify="space-between" align="center">
-    <app-heading level="1" variant="brand">AcmeApp</app-heading>
-    <app-row gap="4" align="center">
-      <app-language-selector />
-      <app-theme-toggle />
+<app-dashboard-layout>
+  <!-- Sidebar -->
+  <app-sidebar sidebar [title]="'AcmeApp'" [collapsed]="!isSidebarOpen()" (toggle)="toggleSidebar()">
+    <app-sidebar-link [active]="true" [collapsed]="!isSidebarOpen()">
+      <svg icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </app-sidebar-link>
+  </app-sidebar>
+
+  <!-- Topbar -->
+  <app-topbar topbar>
+    <app-language-selector />
+    <app-theme-toggle />
+    <app-avatar [menuOpen]="isDropdownOpen()" (avatarClick)="toggleDropdown($event)">
       <app-button variant="refuse" size="sm" (click)="logout()">{{ t().logout }}</app-button>
-    </app-row>
-  </app-row>
-</app-header>
+    </app-avatar>
+  </app-topbar>
 
-<app-container>
-  <app-stack gap="8" [style.padding-top]="'var(--ds-space-8)'">
-    <app-stack gap="2">
-      <app-heading level="2" variant="section">{{ t().welcome }}</app-heading>
-      <app-text variant="secondary" size="base">{{ t().subtitle }}</app-text>
-    </app-stack>
-
-    <app-card>
-      <app-stack gap="4" align="center" [style.padding]="'var(--ds-space-8) 0'">
-        <app-text variant="secondary" size="lg">{{ t().emptyTitle }}</app-text>
-        <app-text variant="secondary" size="sm">{{ t().emptyText }}</app-text>
+  <!-- Page content -->
+  <app-container>
+    <app-stack gap="8" [style.padding-top]="'var(--ds-space-8)'">
+      <app-stack gap="2">
+        <app-heading level="2" variant="section">{{ t().welcome }}</app-heading>
+        <app-text variant="secondary" size="base">{{ t().subtitle }}</app-text>
       </app-stack>
-    </app-card>
-  </app-stack>
-</app-container>
+
+      <app-card>
+        <app-stack gap="4" align="center" [style.padding]="'var(--ds-space-8) 0'">
+          <app-text variant="secondary" size="lg">{{ t().emptyTitle }}</app-text>
+          <app-text variant="secondary" size="sm">{{ t().emptyText }}</app-text>
+        </app-stack>
+      </app-card>
+    </app-stack>
+  </app-container>
+</app-dashboard-layout>

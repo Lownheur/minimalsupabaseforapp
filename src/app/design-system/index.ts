@@ -21,3 +21,10 @@ export { InputComponent } from './molecules/input/input';
 
 // Organisms
 export { HeaderComponent } from './organisms/header/header';
+export { SidebarComponent } from './organisms/sidebar/sidebar';
+export { TopbarComponent } from './organisms/topbar/topbar';
+export { DashboardLayoutComponent } from './organisms/dashboard-layout/dashboard-layout';
+
+// Molecules (new)
+export { SidebarLinkComponent } from './molecules/sidebar-link/sidebar-link';
+export { AvatarComponent } from './molecules/avatar/avatar';
